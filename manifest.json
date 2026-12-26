@@ -32,6 +32,8 @@
       "notify": true,
       "autoStartBreak": true,
       "autoStartFocus": false,
+      "warnBeforeABreak": "",
+      "warnBeforeFocus": "",
       "staleAfter": 30
     },
     "schema": [
@@ -45,6 +47,8 @@
       { "key": "notify", "type": "boolean", "label": "Desktop notification at the end of a block", "defaultValue": true },
       { "key": "autoStartBreak", "type": "boolean", "label": "Start the break automatically when focus ends", "defaultValue": true },
       { "key": "autoStartFocus", "type": "boolean", "label": "Start the next focus automatically when a break ends", "defaultValue": false, "description": "Off: wait for you to press Start (or Enter on the break screen)." },
+      { "key": "warnBeforeABreak", "type": "string", "label": "Warn before a break (seconds)", "defaultValue": "", "description": "Comma-separated, e.g. 300,120,60,10. Shown even with Do Not Disturb on. Empty: off." },
+      { "key": "warnBeforeFocus", "type": "string", "label": "Warn before a break ends (seconds)", "defaultValue": "", "description": "Comma-separated, e.g. 60,10. Empty: off." },
       { "key": "staleAfter", "type": "integer", "label": "Drop a restored timer if it ended more than N minutes ago", "min": 1, "max": 1440, "step": 5, "defaultValue": 30 }
     ]
   }

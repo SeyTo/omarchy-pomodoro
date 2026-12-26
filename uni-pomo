@@ -19,7 +19,8 @@
 #   uni-pomo get <key>           read a setting
 #   uni-pomo set <key> <value>   write a setting (focus, shortBreak, longBreak,
 #                                longEvery, dnd, overlay, sound, notify,
-#                                autoStartBreak, autoStartFocus, overlayDim, presets)
+#                                autoStartBreak, autoStartFocus, overlayDim, presets,
+#                                warnBeforeABreak, warnBeforeFocus)
 #   uni-pomo settings            print all settings
 
 set -euo pipefail
@@ -75,6 +76,6 @@ panel) omarchy-shell shell toggle "$ID" ;;
 get) get_setting "${2:?key}" ;;
 set) set_setting "${2:?key}" "${3:?value}" ;;
 settings) p=$(entry_path); [[ -n $p ]] && jq --argjson p "$p" 'getpath($p)' "$CFG" ;;
--h|--help|help) sed -n '2,25p' "$0" | sed 's/^# \{0,1\}//' ;;
+-h|--help|help) sed -n '2,24p' "$0" | sed 's/^# \{0,1\}//' ;;
 *) echo "unknown command: $1 (try uni-pomo help)" >&2; exit 1 ;;
 esac

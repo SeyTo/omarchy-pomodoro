@@ -115,9 +115,16 @@ Changes apply immediately.
 | `notify` | `true` | Desktop notification at the end of a block |
 | `autoStartBreak` | `true` | Focus done → break starts by itself |
 | `autoStartFocus` | `false` | Break done → next focus starts by itself (off: wait for you) |
+| `warnBeforeABreak` | `[]` | Seconds before a focus block ends to warn you, e.g. `[300, 120, 60, 10]` |
+| `warnBeforeFocus` | `[]` | Seconds before a break ends to warn you, e.g. `[60, 10]` |
 | `soundFocusEnd` | freedesktop `complete.oga` | Sound file played when focus ends |
 | `soundBreakEnd` | freedesktop `message.oga` | Sound file played when a break ends |
 | `staleAfter` | `30` | Minutes after which a restored, already-ended block is dropped |
+
+Warnings take a list or a comma-separated string. They are separate from
+`notify` (end of block only) and have no sound. So that they can be seen during
+focus, they are not silenced by Do Not Disturb (including one you turned on
+yourself) or by a fullscreen window.
 
 Example entry:
 
@@ -201,6 +208,7 @@ manifest.json        plugin manifest (kinds: service + bar-widget, settings sche
 Service.qml          engine, persistence, DND, break screen; IPC target `pomodoro`
 BarWidget.qml        bar label + popup; IPC target `techywilbur.pomodoro`
 PomoModel.js         pure logic: settings parsing, phases, formatting
+tests/               tests for PomoModel.js: node --test tests/*.test.js
 pomo-state-read      bounded, non-following state reader (python3, stdlib only)
 uni-pomo             optional bash CLI
 extras/bindings.lua  optional Hyprland keybinds
