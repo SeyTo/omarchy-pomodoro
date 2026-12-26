@@ -110,7 +110,7 @@ Changes apply immediately.
 | `presets` | `[15, 25, 50, 90]` | Focus preset buttons in the popup |
 | `dnd` | `true` | Turn on Do Not Disturb during focus, restore afterwards |
 | `overlay` | `true` | Full-screen break screen |
-| `overlayDim` | `0.93` | Darkness of the break screen (`0.3`–`1`) |
+| `overlayDim` | `0.93` | Opacity of the break screen, in your theme's background colour (`0.3`–`1`) |
 | `sound` | `true` | Chime at the end of a block |
 | `notify` | `true` | Desktop notification at the end of a block |
 | `autoStartBreak` | `true` | Focus done → break starts by itself |

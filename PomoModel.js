@@ -10,7 +10,7 @@ var DEFAULTS = {
   longEvery: 4,         // long break after every Nth focus block
   dnd: true,            // silence notifications while focusing
   overlay: true,        // full-screen break screen
-  overlayDim: 0.93,     // scrim alpha of the break screen
+  overlayDim: 0.93,     // opacity of the break screen background
   sound: true,
   notify: true,
   autoStartBreak: true, // focus done -> break starts by itself

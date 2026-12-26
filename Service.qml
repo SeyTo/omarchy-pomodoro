@@ -438,7 +438,7 @@ Item {
 
       Rectangle {
         anchors.fill: parent
-        color: Qt.rgba(0, 0, 0, root.config.overlayDim)
+        color: Util.alpha(Color.background, root.config.overlayDim)
       }
 
       Item {
@@ -624,7 +624,7 @@ Item {
           Text {
             anchors.horizontalCenter: parent.horizontalCenter
             text: root.phase === "ready" ? "Enter starts · Esc hides" : "Space skips · Esc hides this screen"
-            color: Util.alpha(win.fg, 0.35)
+            color: Util.alpha(win.fg, 0.6)
             font.family: win.fontFamily
             font.pixelSize: Style.font.caption
           }
