@@ -55,6 +55,7 @@ Item {
   property bool dndApplied: false
   property bool overlayDismissed: false
   property int tipIndex: 0
+  property string warning: ""          // shown on the break screen for a few seconds
   property bool hydrated: false
 
   readonly property bool active: phase === "focus" || Pomo.isBreak(phase)
@@ -83,7 +84,10 @@ Item {
       complete()
       return
     }
+    var prev = remainingMs
     remainingMs = left
+    var list = phase === "focus" ? config.warnBeforeABreak : config.warnBeforeFocus
+    if (Pomo.dueWarning(prev, left, list)) warn(left)
   }
 
   function begin(nextPhase, minutes) {
@@ -93,6 +97,7 @@ Item {
     endsAt = now() + plannedMs
     running = true
     overlayDismissed = false
+    warning = ""
     tipIndex += 1
     persist()
   }
@@ -110,6 +115,7 @@ Item {
 
   function enterReady(next) {
     phase = "ready"
+    warning = ""
     readyNext = next === "break" ? "break" : "focus"
     running = false
     remainingMs = 0
@@ -184,6 +190,7 @@ Item {
 
   function stop() {
     phase = "idle"
+    warning = ""
     readyNext = "focus"
     running = false
     remainingMs = 0
@@ -262,6 +269,23 @@ Item {
   function notify(title, body, glyph) {
     if (!config.notify) return
     Quickshell.execDetached([omarchyPath + "/bin/omarchy-notification-send", "--app-name", "uni-pomo", "-g", glyph, "-u", "normal", title, body])
+  }
+
+  // Sent as "omarchy-action" so it gets through Do Not Disturb, which is on
+  // during focus. The break screen can cover toasts, so it shows the text too.
+  function warn(leftMs) {
+    var text = (phase === "focus" ? "Focus" : "Break") + " ends in " + Pomo.durationLabel(leftMs)
+    if (isBreak) {
+      warning = text
+      warningTimer.restart()
+    }
+    Quickshell.execDetached([omarchyPath + "/bin/omarchy-notification-send", "--app-name", "omarchy-action", "-g", icon, "-u", "normal", text])
+  }
+
+  Timer {
+    id: warningTimer
+    interval: 8000
+    onTriggered: root.warning = ""
   }
 
   // ------------------------------------------------------------------ persistence
@@ -528,7 +552,7 @@ Item {
             wrapMode: Text.WordWrap
             text: root.phase === "ready"
               ? (root.readyNext === "break" ? "Nice work. Take the break." : "Ready when you are.")
-              : (root.paused ? "Paused." : root.tip)
+              : (root.paused ? "Paused." : (root.warning || root.tip))
             color: Util.alpha(win.fg, 0.72)
             font.family: win.fontFamily
             font.pixelSize: Math.round(win.ringSize * 0.06)

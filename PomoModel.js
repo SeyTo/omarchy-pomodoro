@@ -14,6 +14,8 @@ var DEFAULTS = {
   sound: true,
   notify: true,
   autoStartBreak: true, // focus done -> break starts by itself
+  warnBeforeABreak: [], // seconds before a focus block ends
+  warnBeforeFocus: [],  // seconds before a break ends
   autoStartFocus: false,// break done -> wait for the user ("ready") instead of counting straight away
   presets: [15, 25, 50, 90],
   soundFocusEnd: "/usr/share/sounds/freedesktop/stereo/complete.oga",
@@ -67,6 +69,37 @@ function bool(value, fallback) {
   return !!value
 }
 
+// Warning times in seconds, largest first. Accepts an array, one number, or
+// "300,120,60" (what the settings panel stores).
+function warnList(value) {
+  var items = Array.isArray(value) ? value : String(value || "").split(",")
+  var out = []
+  for (var i = 0; i < items.length; i++) {
+    var n = Math.round(Number(items[i]))
+    if (n > 0 && out.indexOf(n) < 0) out.push(n)
+  }
+  return out.sort(function(a, b) { return b - a })
+}
+
+// The warning crossed between two ticks, or 0. After a jump (suspend) over
+// several, only the one nearest the end.
+function dueWarning(prevMs, leftMs, list) {
+  var due = 0
+  for (var i = 0; i < list.length; i++) {
+    var at = list[i] * 1000
+    if (prevMs > at && leftMs <= at && (!due || list[i] < due)) due = list[i]
+  }
+  return due
+}
+
+function durationLabel(ms) {
+  var total = Math.ceil(ms / 1000)
+  var m = Math.floor(total / 60)
+  var s = total % 60
+  if (!m) return s + " sec"
+  return m + " min" + (s ? " " + s + " sec" : "")
+}
+
 function config(entry) {
   var e = entry || {}
   var presets = Array.isArray(e.presets) ? e.presets.map(function(p) { return num(p, 0, 1, 180) }).filter(function(p) { return p > 0 }) : []
@@ -82,6 +115,8 @@ function config(entry) {
     notify: bool(e.notify, DEFAULTS.notify),
     autoStartBreak: bool(e.autoStartBreak, DEFAULTS.autoStartBreak),
     autoStartFocus: bool(e.autoStartFocus, DEFAULTS.autoStartFocus),
+    warnBeforeABreak: warnList(e.warnBeforeABreak),
+    warnBeforeFocus: warnList(e.warnBeforeFocus),
     presets: presets.length ? presets : DEFAULTS.presets.slice(),
     soundFocusEnd: e.soundFocusEnd ? String(e.soundFocusEnd) : DEFAULTS.soundFocusEnd,
     soundBreakEnd: e.soundBreakEnd ? String(e.soundBreakEnd) : DEFAULTS.soundBreakEnd,
