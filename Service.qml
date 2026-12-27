@@ -37,7 +37,7 @@ Item {
   readonly property string stateReaderPath: sourceDir ? sourceDir + "/pomo-state-read" : ""
 
   // ---- configuration (inline on the widget's bar entry; hot-reloaded by the shell)
-  readonly property var entry: Pomo.findEntry(shell ? shell.shellConfig : null, pluginId)
+  readonly property var entry: Pomo.findEntry(Pomo.shellConfigOf(shell), pluginId)
   readonly property var config: Pomo.config(entry)
 
   // ---- state

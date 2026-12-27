@@ -53,3 +53,12 @@ test("time left reads in minutes and seconds", () => {
   assert.strictEqual(Pomo.durationLabel(9800), "10 sec")
   assert.strictEqual(Pomo.durationLabel(89700), "1 min 30 sec")
 })
+
+// Installed plugins get a restricted `shell` with barConfig and no shellConfig.
+test("settings are found through both the host shell and the plugin facade", () => {
+  const entry = { id: "x", dnd: false }
+  const bar = { layout: { right: [entry] } }
+  for (const shell of [{ shellConfig: { bar } }, { barConfig: bar }])
+    assert.strictEqual(Pomo.findEntry(Pomo.shellConfigOf(shell), "x"), entry)
+  assert.strictEqual(Pomo.shellConfigOf(null), null)
+})

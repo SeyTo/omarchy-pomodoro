@@ -34,6 +34,13 @@ var BREAK_TIPS = [
   "Walk to a window."
 ]
 
+// Installed plugins get a restricted `shell` that has only the bar part of
+// shell.json; the host shell itself has all of it.
+function shellConfigOf(shell) {
+  if (!shell) return null
+  return shell.shellConfig || { bar: shell.barConfig }
+}
+
 function findEntry(shellConfig, id) {
   if (!shellConfig) return null
   var layout = shellConfig.bar && shellConfig.bar.layout
